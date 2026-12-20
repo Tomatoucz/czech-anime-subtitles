@@ -1,15 +1,24 @@
 # České titulky k anime
 
-- **Poslední tramvaj** · 1. díl · [Stáhnout titulky (.srt)](https://tomatoucz.github.io/czech-anime-subtitles/downloads/posledni-tramvaj.S01E01.cs.srt)
-
-„Poslední tramvaj“ je zkušební soubor.
+Připravuju české titulky k anime, aby sis mohl pustit oblíbené seriály s českým překladem. Dole v tabulce najdeš titulky podle názvu, série a dílu.
 
 ## Jak zapnout titulky ve VLC (Windows)
 
-1. Otevři video ve VLC.
-2. V horní liště klikni na **Titulky → Přidat soubor s titulky…**
-3. Vyber stažený soubor **.srt** a klikni na **Otevřít**.
+Nejdřív si stáhni titulky k dílu, který chceš sledovat, a otevři video ve VLC. Na obrázku jsou kroky zakroužkované shora dolů.
 
-Pokud se titulky nezobrazí, otevři **Titulky → Stopa titulků** a vyber přidanou stopu, třeba **Stopa 1**.
+1. V horní liště klikni na **Titulky**.
+2. Vyber **Přidat soubor s titulky…**
+3. Ve Stažených vyber stažený soubor **.srt** a klikni na **Otevřít**.
+4. Pokud se titulky nezobrazí, klikni na **Titulky → Stopa titulků** a vyber přidanou stopu, třeba **Stopa 1**.
+
+<img src="docs/obrazky/vlc-titulky.png" alt="Čtyři zakroužkované kroky ve VLC: Titulky, Přidat soubor s titulky, výběr souboru SRT a Stopa titulků." width="590">
+
+## Titulky ke stažení
+
+| Název anime | Série | Díl | České titulky |
+| --- | :---: | :---: | --- |
+| Poslední tramvaj (ukázka) | 1 | 1 | [Stáhnout SRT](https://tomatoucz.github.io/czech-anime-subtitles/downloads/Posledn%C3%AD%20tramvaj%20-%20S01E01.cs.srt) |
+
+Soubory mají název podle anime a dílu. Například `Poslední tramvaj - S01E01.cs.srt` znamená 1. sérii a 1. díl.
 
 [Otevřít webový katalog](https://tomatoucz.github.io/czech-anime-subtitles/)
