@@ -64,7 +64,7 @@ def page(title: str, description: str, prefix: str, body: str) -> str:
 <body>
   <header><div class="shell nav">
     <a class="brand" href="{prefix}index.html"><span class="mark" aria-hidden="true">CZ</span> Czech Anime Subtitles</a>
-    <span class="local">Lokální náhled</span>
+    <span class="local">Zkušební katalog</span>
   </div></header>
   <main class="shell">{body}</main>
   <footer><div class="shell">Czech Anime Subtitles · návrh katalogu</div></footer>
