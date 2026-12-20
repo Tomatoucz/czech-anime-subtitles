@@ -8,7 +8,7 @@ Připravuju české titulky k anime, aby sis mohl pustit oblíbené seriály s �
 
 Nejdřív si stáhni titulky k dílu, který chceš sledovat, a otevři video ve VLC. Postup je na obrázku vyznačený čísly a červenými kroužky.
 
-<img src="docs/obrazky/vlc-titulky.png" alt="Čtyři zakroužkované kroky ve VLC: Titulky, Přidat soubor s titulky, výběr souboru SRT a Stopa titulků." width="780">
+<img src="docs/obrazky/vlc-navod-ze-snimku.png" alt="Čtyři zakroužkované kroky ve VLC: Titulky, Přidat soubor s titulky, výběr souboru SRT a Stopa titulků." width="780">
 
 <details>
 <summary>Textový návod pro VLC</summary>
