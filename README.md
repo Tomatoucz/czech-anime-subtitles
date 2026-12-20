@@ -45,6 +45,24 @@ Procento se počítá ze všech dílů, které mám k překladu. V řádku vybra
 </details>
 </td>
 </tr>
+<tr>
+<td><strong>The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You</strong><br>Hyakkano</td>
+<td>100 % (3 ze 3 dodaných dílů)</td>
+<td>
+<details>
+<summary>Stáhnout titulky</summary>
+<table>
+<thead><tr><th>Série anime</th><th>Díl anime</th><th>České titulky</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>10</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/hyakkano/season-03/The%20100%20Girlfriends%20Who%20Really%2C%20Really%2C%20Really%2C%20Really%2C%20REALLY%20Love%20You%20-%20S03E10.cs.srt">Stáhnout SRT</a><br>SubsPlease 1080p · 1182C772 · <a href="https://thesubtitledb.org/subtitle/14027051-the-100-girlfriends-who-really-really-really-really-really-l-s03e10-en">anglický zdroj</a></td></tr>
+<tr><td>3</td><td>11</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/hyakkano/season-03/The%20100%20Girlfriends%20Who%20Really%2C%20Really%2C%20Really%2C%20Really%2C%20REALLY%20Love%20You%20-%20S03E11.cs.srt">Stáhnout SRT</a><br>SubsPlease 1080p · AC4D0DD1 · <a href="https://thesubtitledb.org/subtitle/14039415-the-100-girlfriends-who-really-really-really-really-really-l-s03e11-en">anglický zdroj</a></td></tr>
+<tr><td>3</td><td>12</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/hyakkano/season-03/The%20100%20Girlfriends%20Who%20Really%2C%20Really%2C%20Really%2C%20Really%2C%20REALLY%20Love%20You%20-%20S03E12.cs.srt">Stáhnout SRT</a><br>SubsPlease 1080p · 7D2A93BD · <a href="https://thesubtitledb.org/subtitle/14055858-the-100-girlfriends-who-really-really-really-really-really-l-s03e12-en">anglický zdroj</a></td></tr>
+</tbody>
+</table>
+<p>České překlady s pomocí AI z anglických titulků. Časování bylo ověřeno na vzorcích dodaných videí. Stav platí pro dodané díly 10–12.</p>
+</details>
+</td>
+</tr>
 </tbody>
 </table>
 
