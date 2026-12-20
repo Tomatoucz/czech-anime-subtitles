@@ -2,6 +2,8 @@
 
 Připravuju české titulky k anime, aby sis mohl pustit oblíbené seriály s českým překladem. Dole v tabulce najdeš titulky podle názvu, série a dílu.
 
+**[🔍 Hledat anime v katalogu](https://tomatoucz.github.io/czech-anime-subtitles/#search)**
+
 ## Jak zapnout titulky ve VLC (Windows)
 
 Nejdřív si stáhni titulky k dílu, který chceš sledovat, a otevři video ve VLC. Na obrázku jsou kroky zakroužkované shora dolů.
@@ -39,5 +41,3 @@ Procento se počítá ze všech dílů, které mám k překladu. Klikni na náze
 </tr>
 </tbody>
 </table>
-
-[🔍 Hledat anime v katalogu](https://tomatoucz.github.io/czech-anime-subtitles/#search)
