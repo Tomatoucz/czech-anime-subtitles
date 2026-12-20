@@ -18,7 +18,17 @@ p { margin: .7rem 0 0; }
 .filters { margin: 1rem 0; display: grid; grid-template-columns: minmax(0, 1fr) 9rem 12rem; gap: .75rem; }
 label { display: grid; gap: .3rem; font-size: .86rem; font-weight: 650; }
 input, select { font: inherit; color: var(--ink); padding: .65rem .8rem; border: 1px solid #b5a9b5; border-radius: .55rem; background: white; min-width: 0; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+[hidden] { display: none !important; }
+.search-field { position: relative; }
+.search-field input { width: 100%; padding-inline-start: 2.45rem; }
+.search-field::before, .search-field::after { content: ""; pointer-events: none; position: absolute; color: var(--muted); }
+.search-field::before { width: .63rem; height: .63rem; border: 2px solid currentColor; border-radius: 50%; left: .85rem; top: calc(50% - .43rem); }
+.search-field::after { width: .37rem; border-top: 2px solid currentColor; transform: rotate(45deg); left: 1.49rem; top: calc(50% + .26rem); }
+.catalog-table { width: 100%; border-collapse: collapse; background: #fffdf9; border: 1px solid var(--line); }
+.catalog-table th, .catalog-table td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--line); }
+.catalog-table thead th { background: #ede3f2; font-size: .9rem; }
+.catalog-table th:first-child { width: 70%; }
+.catalog-table .meta { display: block; font-weight: normal; }
 .card { border: 1px solid var(--line); border-radius: .8rem; background: #fffdf9; padding: 1.35rem; }
 .card h3 { margin: .45rem 0 0; font-size: 1.3rem; line-height: 1.25; }
 .meta { color: var(--muted); font-size: .88rem; }
