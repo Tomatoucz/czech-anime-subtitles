@@ -69,10 +69,10 @@ def page(title: str, description: str, prefix: str, body: str) -> str:
 <body>
   <header><div class="shell nav">
     <a class="brand" href="{prefix}index.html"><span class="mark" aria-hidden="true">CZ</span> Czech Anime Subtitles</a>
-    <span class="local">Zkušební katalog</span>
+    <a class="header-help" href="https://github.com/Tomatoucz/czech-anime-subtitles#jak-zapnout-titulky-ve-vlc-windows">Návod pro VLC</a>
   </div></header>
   <main class="shell">{body}</main>
-  <footer><div class="shell">Czech Anime Subtitles · návrh katalogu</div></footer>
+  <footer><div class="shell"><a href="https://github.com/Tomatoucz/czech-anime-subtitles">O projektu na GitHubu</a></div></footer>
 </body>
 </html>
 """
@@ -123,24 +123,28 @@ def write_index(output: Path, records: list[dict]) -> None:
         progress = "100 % (1 z 1 dílu)" if state == "demo" else "Čeká na korekturu"
         label = "Zkušební titul" if state == "demo" else str(year)
         rows.append(f"""<tr data-search="{searchable}" data-title="{title}" data-year="{year}" data-status="{state}">
-  <th scope="row"><a href="{route}">{title}</a> <span class="meta">{label}</span></th>
+  <th scope="row"><a class="title-link" href="{route}">{title}<span aria-hidden="true"> →</span></a><span class="meta">{label}</span></th>
   <td>{progress}</td>
 </tr>""")
     years = "".join(f'<option value="{year}">{year}</option>' for year in sorted({int(record["year"]) for record in records}, reverse=True))
     states = "".join(f'<option value="{state}">{label}</option>' for state, label in CZECH_STATUS.items() if any(record["status"] == state for record in records))
-    body = f"""<section class="hero">
-  <h1>České titulky k anime</h1>
-  <p>Najděte správnou epizodu a ověřte, pro které vydání videa jsou titulky načasované.</p>
+    body = f"""<section class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title">České titulky<br>k anime</h1>
+  <p>Vyhledej anime, otevři jeho seznam dílů a stáhni titulky k epizodě, kterou sleduješ.</p>
+  <label class="hero-search">Vyhledat anime nebo díl
+    <span class="search-field"><input id="search" type="search" placeholder="Název anime nebo číslo epizody" aria-controls="title-table"></span>
+  </label>
 </section>
 <section aria-labelledby="catalog">
-  <h2 id="catalog">Katalog</h2>
-  <div class="filters">
-    <label>Název nebo epizoda<span class="search-field"><input id="search" type="search" placeholder="Vyhledat anime nebo díl"></span></label>
-    <label>Rok<select id="year"><option value="">Všechny roky</option>{years}</select></label>
-    <label>Stav<select id="status"><option value="">Všechny stavy</option>{states}</select></label>
+  <div class="catalog-heading">
+    <h2 id="catalog">Anime A–Z</h2>
+    <div class="filters">
+      <label>Rok<select id="year"><option value="">Všechny roky</option>{years}</select></label>
+      <label>Stav<select id="status"><option value="">Všechny stavy</option>{states}</select></label>
+    </div>
   </div>
   <p id="empty" role="status" hidden>Žádný titul neodpovídá hledání.</p>
-  <table class="catalog-table">
+  <table id="title-table" class="catalog-table">
     <thead><tr><th scope="col">Název anime</th><th scope="col">Přeloženo</th></tr></thead>
     <tbody>{"".join(rows)}</tbody>
   </table>
