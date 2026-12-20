@@ -113,20 +113,19 @@ def write_detail(output: Path, record: dict) -> None:
 
 
 def write_index(output: Path, records: list[dict]) -> None:
-    cards = []
+    rows = []
     for record in sorted(records, key=lambda row: row["title"].casefold()):
         route = f'anime/{record["id"]}/index.html'
         title = html.escape(record["title"])
-        episode = html.escape(record["episode"])
         searchable = html.escape(" ".join([record["title"], record["episode"], *record["aliases"]]))
         state = record["status"]
         year = int(record["year"])
-        cards.append(f"""<article class="card" data-search="{searchable}" data-year="{year}" data-status="{state}">
-  <p class="meta">{year} · {CZECH_STATUS[state]}</p>
-  <h3>{title}</h3>
-  <p>{episode} · {html.escape(record["release"])}</p>
-  <a class="action" href="{route}" aria-label="Detail titulků – {title}">Detail titulků →</a>
-</article>""")
+        progress = "100 % (1 z 1 dílu)" if state == "demo" else "Čeká na korekturu"
+        label = "Zkušební titul" if state == "demo" else str(year)
+        rows.append(f"""<tr data-search="{searchable}" data-title="{title}" data-year="{year}" data-status="{state}">
+  <th scope="row"><a href="{route}">{title}</a> <span class="meta">{label}</span></th>
+  <td>{progress}</td>
+</tr>""")
     years = "".join(f'<option value="{year}">{year}</option>' for year in sorted({int(record["year"]) for record in records}, reverse=True))
     states = "".join(f'<option value="{state}">{label}</option>' for state, label in CZECH_STATUS.items() if any(record["status"] == state for record in records))
     body = f"""<section class="hero">
@@ -136,12 +135,15 @@ def write_index(output: Path, records: list[dict]) -> None:
 <section aria-labelledby="catalog">
   <h2 id="catalog">Katalog</h2>
   <div class="filters">
-    <label>Název nebo epizoda<input id="search" type="search" placeholder="Např. název anime nebo S01E01"></label>
+    <label>Název nebo epizoda<span class="search-field"><input id="search" type="search" placeholder="Vyhledat anime nebo díl"></span></label>
     <label>Rok<select id="year"><option value="">Všechny roky</option>{years}</select></label>
     <label>Stav<select id="status"><option value="">Všechny stavy</option>{states}</select></label>
   </div>
   <p id="empty" role="status" hidden>Žádný titul neodpovídá hledání.</p>
-  <div class="grid">{"".join(cards)}</div>
+  <table class="catalog-table">
+    <thead><tr><th scope="col">Název anime</th><th scope="col">Přeloženo</th></tr></thead>
+    <tbody>{"".join(rows)}</tbody>
+  </table>
 </section><script src="filter.js" defer></script>"""
     (output / "index.html").write_text(
         page("České titulky k anime | Czech Anime Subtitles",
