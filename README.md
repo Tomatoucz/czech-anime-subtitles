@@ -2,18 +2,23 @@
 
 Připravuju české titulky k anime, aby sis mohl pustit oblíbené seriály s českým překladem. Dole v tabulce najdeš titulky podle názvu, série a dílu.
 
-**[🔍 Hledat anime v katalogu](https://tomatoucz.github.io/czech-anime-subtitles/#search)**
+## [Otevřít webový katalog →](https://tomatoucz.github.io/czech-anime-subtitles/)
 
 ## Jak zapnout titulky ve VLC (Windows)
 
-Nejdřív si stáhni titulky k dílu, který chceš sledovat, a otevři video ve VLC. Na obrázku jsou kroky zakroužkované shora dolů.
+Nejdřív si stáhni titulky k dílu, který chceš sledovat, a otevři video ve VLC. Postup je na obrázku vyznačený čísly a červenými kroužky.
+
+<img src="docs/obrazky/vlc-titulky.png" alt="Čtyři zakroužkované kroky ve VLC: Titulky, Přidat soubor s titulky, výběr souboru SRT a Stopa titulků." width="780">
+
+<details>
+<summary>Textový návod pro VLC</summary>
 
 1. V horní liště klikni na **Titulky**.
 2. Vyber **Přidat soubor s titulky…**
 3. Ve Stažených vyber stažený soubor **.srt** a klikni na **Otevřít**.
 4. Pokud se titulky nezobrazí, klikni na **Titulky → Stopa titulků** a vyber přidanou stopu, třeba **Stopa 1**.
 
-<img src="docs/obrazky/vlc-titulky.png" alt="Čtyři zakroužkované kroky ve VLC: Titulky, Přidat soubor s titulky, výběr souboru SRT a Stopa titulků." width="590">
+</details>
 
 ## Titulky ke stažení
 
