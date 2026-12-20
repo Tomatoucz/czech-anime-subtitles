@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 TIME = re.compile(r"(\d{2}):([0-5]\d):([0-5]\d),(\d{3})")
@@ -45,7 +46,11 @@ def validate_catalog(records: list[dict], samples: Path) -> None:
             raise ValueError("Pracovní položka nesmí mít soubor ke stažení")
         if state == "demo":
             name = record["sample"]
-            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.cs\.srt", name) or ".." in name:
+            title = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "-", record["title"]).strip(" .")
+            episode = record["episode"]
+            if not title or not re.fullmatch(r"S\d{2,}E\d{2,}", episode):
+                raise ValueError(f"Neplatný název nebo číslo epizody: {slug}")
+            if name != f"{title} - {episode}.cs.srt":
                 raise ValueError(f"Neplatný název ukázky: {name}")
             validate_srt(samples / name)
 
@@ -81,7 +86,7 @@ def write_detail(output: Path, record: dict) -> None:
     status = CZECH_STATUS[record["status"]]
     if record["status"] == "demo":
         sample = record["sample"]
-        link = f'<a class="button" href="../../downloads/{html.escape(sample)}" download>Stáhnout ukázku SRT</a>'
+        link = f'<a class="button" href="../../downloads/{quote(sample)}" download>Stáhnout ukázku SRT</a>'
         note = f'Vlastní fiktivní text · verze {html.escape(record["version"])}'
     else:
         link = ""
