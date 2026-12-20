@@ -84,12 +84,16 @@ def write_detail(output: Path, record: dict) -> None:
     )
     aliases = html.escape(" · ".join(record["aliases"]))
     status = CZECH_STATUS[record["status"]]
+    season = "—"
+    display_episode = episode
     if record["status"] == "demo":
+        season_number, episode_number = re.fullmatch(r"S(\d{2,})E(\d{2,})", record["episode"]).groups()
+        season, display_episode = int(season_number), int(episode_number)
         sample = record["sample"]
-        link = f'<a class="button" href="../../downloads/{quote(sample)}" download>Stáhnout ukázku SRT</a>'
+        link = f'<a class="button" href="../../downloads/{quote(sample)}" download>Stáhnout SRT</a>'
         note = f'Vlastní fiktivní text · verze {html.escape(record["version"])}'
     else:
-        link = ""
+        link = "Čeká na vydání"
         note = "Překlad s pomocí AI · časování vzorkově ověřeno"
     body = f"""<div class="detail">
   <nav aria-label="Drobečková navigace"><a href="../../index.html">Katalog</a> / {title}</nav>
@@ -98,10 +102,13 @@ def write_detail(output: Path, record: dict) -> None:
   <p>{description}</p>
   <section class="card">
     <p class="meta">{status}</p>
-    <h2>{episode}</h2>
+    <h2>Díly</h2>
     <p>Kompatibilní vydání: {release}</p>
     <p class="meta">{note}</p>
-    {link}
+    <table class="catalog-table episodes-table">
+      <thead><tr><th scope="col">Série anime</th><th scope="col">Díl anime</th><th scope="col">České titulky</th></tr></thead>
+      <tbody><tr><td>{season}</td><td>{display_episode}</td><td>{link}</td></tr></tbody>
+    </table>
   </section>
 </div>"""
     folder = output / "anime" / slug
@@ -123,8 +130,9 @@ def write_index(output: Path, records: list[dict]) -> None:
         progress = "100 % (1 z 1 dílu)" if state == "demo" else "Čeká na korekturu"
         label = "Zkušební titul" if state == "demo" else str(year)
         rows.append(f"""<tr data-search="{searchable}" data-title="{title}" data-year="{year}" data-status="{state}">
-  <th scope="row"><a class="title-link" href="{route}">{title}<span aria-hidden="true"> →</span></a><span class="meta">{label}</span></th>
+  <th scope="row"><span class="anime-title">{title}</span><span class="meta">{label}</span></th>
   <td>{progress}</td>
+  <td><a class="download-link" href="{route}" aria-label="Stáhnout titulky – {title}">Stáhnout titulky<span aria-hidden="true"> →</span></a></td>
 </tr>""")
     years = "".join(f'<option value="{year}">{year}</option>' for year in sorted({int(record["year"]) for record in records}, reverse=True))
     states = "".join(f'<option value="{state}">{label}</option>' for state, label in CZECH_STATUS.items() if any(record["status"] == state for record in records))
@@ -145,7 +153,7 @@ def write_index(output: Path, records: list[dict]) -> None:
   </div>
   <p id="empty" role="status" hidden>Žádný titul neodpovídá hledání.</p>
   <table id="title-table" class="catalog-table">
-    <thead><tr><th scope="col">Název anime</th><th scope="col">Přeloženo</th></tr></thead>
+    <thead><tr><th scope="col">Název anime</th><th scope="col">Přeloženo</th><th scope="col">Stáhnout titulky</th></tr></thead>
     <tbody>{"".join(rows)}</tbody>
   </table>
 </section><script src="filter.js" defer></script>"""
