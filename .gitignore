@@ -1,0 +1,9 @@
+/preview/
+/build/
+__pycache__/
+.env
+.env.*
+*.mp4
+*.mkv
+*.wav
+*.zip

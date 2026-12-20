@@ -1,0 +1,17 @@
+[
+  {
+    "id": "nocni-tramvaj",
+    "title": "Poslední tramvaj",
+    "aliases": [
+      "The Last Tram",
+      "最終電車"
+    ],
+    "year": 2026,
+    "status": "demo",
+    "episode": "S01E01",
+    "description": "Vlastní fiktivní ukázka tří replik pro ověření katalogu, detailu a stažení.",
+    "release": "Syntetický vzorek",
+    "version": "0.1.0",
+    "sample": "posledni-tramvaj.S01E01.cs.srt"
+  }
+]
