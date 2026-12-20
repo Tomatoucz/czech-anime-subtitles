@@ -47,3 +47,8 @@ Procento se počítá ze všech dílů, které mám k překladu. V řádku vybra
 </tr>
 </tbody>
 </table>
+
+## Kdo na projektu pracuje
+
+- **[Tomatoucz](https://github.com/Tomatoucz)** — správce projektu, zadání a zpětná vazba.
+- **[Codex (OpenAI)](https://github.com/codex)** — vývoj katalogu, publikace a příprava návodu pro VLC.
