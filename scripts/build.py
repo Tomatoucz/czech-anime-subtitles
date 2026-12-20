@@ -1,0 +1,182 @@
+from __future__ import annotations
+
+import argparse
+import html
+import json
+from pathlib import Path
+import re
+import shutil
+
+ROOT = Path(__file__).resolve().parents[1]
+TIME = re.compile(r"(\d{2}):([0-5]\d):([0-5]\d),(\d{3})")
+CZECH_STATUS = {"demo": "Zkušební soubor", "draft": "Čeká na korekturu"}
+
+
+def to_ms(stamp: str) -> int:
+    match = TIME.fullmatch(stamp)
+    if not match:
+        raise ValueError(f"Neplatný čas SRT: {stamp}")
+    hours, minutes, seconds, millis = map(int, match.groups())
+    return ((hours * 60 + minutes) * 60 + seconds) * 1000 + millis
+
+
+def validate_srt(path: Path) -> None:
+    blocks = re.split(r"\n[ \t]*\n", path.read_text(encoding="utf-8-sig").strip())
+    last_start = -1
+    for number, block in enumerate(blocks, 1):
+        index, timing, message = block.split("\n", 2)
+        start, end = map(to_ms, timing.split(" --> "))
+        if index != str(number) or not message.strip() or start < last_start or start >= end:
+            raise ValueError(f"Neplatná položka SRT: {path.name}, pořadí {number}")
+        last_start = start
+
+
+def validate_catalog(records: list[dict], samples: Path) -> None:
+    seen = set()
+    for record in records:
+        slug = record["id"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in seen:
+            raise ValueError(f"Neplatné nebo duplicitní ID: {slug}")
+        seen.add(slug)
+        state = record["status"]
+        if state not in CZECH_STATUS:
+            raise ValueError(f"Neplatný stav náhledu: {state}")
+        if state == "draft" and "sample" in record:
+            raise ValueError("Pracovní položka nesmí mít soubor ke stažení")
+        if state == "demo":
+            name = record["sample"]
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.cs\.srt", name) or ".." in name:
+                raise ValueError(f"Neplatný název ukázky: {name}")
+            validate_srt(samples / name)
+
+
+def page(title: str, description: str, prefix: str, body: str) -> str:
+    return f"""<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="{html.escape(description)}">
+  <title>{html.escape(title)}</title>
+  <link rel="stylesheet" href="{prefix}style.css">
+</head>
+<body>
+  <header><div class="shell nav">
+    <a class="brand" href="{prefix}index.html"><span class="mark" aria-hidden="true">CZ</span> Czech Anime Subtitles</a>
+    <span class="local">Lokální náhled</span>
+  </div></header>
+  <main class="shell">{body}</main>
+  <footer><div class="shell">Czech Anime Subtitles · návrh katalogu</div></footer>
+</body>
+</html>
+"""
+
+
+def write_detail(output: Path, record: dict) -> None:
+    title, description, release, episode, slug = (
+        html.escape(record[key]) for key in ("title", "description", "release", "episode", "id")
+    )
+    aliases = html.escape(" · ".join(record["aliases"]))
+    status = CZECH_STATUS[record["status"]]
+    if record["status"] == "demo":
+        sample = record["sample"]
+        link = f'<a class="button" href="../../downloads/{html.escape(sample)}" download>Stáhnout ukázku SRT</a>'
+        note = f'Vlastní fiktivní text · verze {html.escape(record["version"])}'
+    else:
+        link = ""
+        note = "Překlad s pomocí AI · časování vzorkově ověřeno"
+    body = f"""<div class="detail">
+  <nav aria-label="Drobečková navigace"><a href="../../index.html">Katalog</a> / {title}</nav>
+  <h1>{title}</h1>
+  <p class="meta">{aliases} · {int(record["year"])}</p>
+  <p>{description}</p>
+  <section class="card">
+    <p class="meta">{status}</p>
+    <h2>{episode}</h2>
+    <p>Kompatibilní vydání: {release}</p>
+    <p class="meta">{note}</p>
+    {link}
+  </section>
+</div>"""
+    folder = output / "anime" / slug
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(
+        page(f"{record['title']} – české titulky | Czech Anime Subtitles",
+             record["description"], "../../", body), encoding="utf-8"
+    )
+
+
+def write_index(output: Path, records: list[dict]) -> None:
+    cards = []
+    for record in sorted(records, key=lambda row: row["title"].casefold()):
+        route = f'anime/{record["id"]}/index.html'
+        title = html.escape(record["title"])
+        episode = html.escape(record["episode"])
+        searchable = html.escape(" ".join([record["title"], record["episode"], *record["aliases"]]))
+        state = record["status"]
+        year = int(record["year"])
+        cards.append(f"""<article class="card" data-search="{searchable}" data-year="{year}" data-status="{state}">
+  <p class="meta">{year} · {CZECH_STATUS[state]}</p>
+  <h3>{title}</h3>
+  <p>{episode} · {html.escape(record["release"])}</p>
+  <a class="action" href="{route}" aria-label="Detail titulků – {title}">Detail titulků →</a>
+</article>""")
+    years = "".join(f'<option value="{year}">{year}</option>' for year in sorted({int(record["year"]) for record in records}, reverse=True))
+    states = "".join(f'<option value="{state}">{label}</option>' for state, label in CZECH_STATUS.items() if any(record["status"] == state for record in records))
+    body = f"""<section class="hero">
+  <h1>České titulky k anime</h1>
+  <p>Najděte správnou epizodu a ověřte, pro které vydání videa jsou titulky načasované.</p>
+</section>
+<section aria-labelledby="catalog">
+  <h2 id="catalog">Katalog</h2>
+  <div class="filters">
+    <label>Název nebo epizoda<input id="search" type="search" placeholder="Např. název anime nebo S01E01"></label>
+    <label>Rok<select id="year"><option value="">Všechny roky</option>{years}</select></label>
+    <label>Stav<select id="status"><option value="">Všechny stavy</option>{states}</select></label>
+  </div>
+  <p id="empty" role="status" hidden>Žádný titul neodpovídá hledání.</p>
+  <div class="grid">{"".join(cards)}</div>
+</section><script src="filter.js" defer></script>"""
+    (output / "index.html").write_text(
+        page("České titulky k anime | Czech Anime Subtitles",
+             "Náhled katalogu českých titulků podle anime, epizod a vydání videa.", "", body),
+        encoding="utf-8"
+    )
+
+
+def build(records: list[dict], output: Path, samples: Path = ROOT / "samples") -> None:
+    validate_catalog(records, samples)
+    output.mkdir(parents=True, exist_ok=True)
+    if any(output.iterdir()):
+        raise ValueError(f"Výstupní složka musí být prázdná: {output}")
+    for asset in ("style.css", "filter.js"):
+        shutil.copyfile(ROOT / "site" / asset, output / asset)
+    downloads = output / "downloads"
+    downloads.mkdir()
+    for record in records:
+        write_detail(output, record)
+        if record["status"] == "demo":
+            name = record["sample"]
+            shutil.copyfile(samples / name, downloads / name)
+    write_index(output, records)
+    (output / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Vytvoří místní neindexovaný náhled.")
+    parser.add_argument("--output", type=Path, default=ROOT / "preview")
+    parser.add_argument("--drafts", type=Path, help="Volitelná místní metadata bez souborů ke stažení.")
+    args = parser.parse_args()
+    records = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8-sig"))
+    if args.drafts:
+        drafts = json.loads(args.drafts.read_text(encoding="utf-8-sig"))
+        if any(record.get("status") != "draft" for record in drafts):
+            parser.error("--drafts přijímá pouze pracovní záznamy")
+        records.extend(drafts)
+    build(records, args.output)
+    print(args.output / "index.html")
+
+
+if __name__ == "__main__":
+    main()
