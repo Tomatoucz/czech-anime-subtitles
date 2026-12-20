@@ -15,10 +15,17 @@ Nejdřív si stáhni titulky k dílu, který chceš sledovat, a otevři video ve
 
 ## Titulky ke stažení
 
-| Název anime | Série | Díl | České titulky |
-| --- | :---: | :---: | --- |
-| Poslední tramvaj (ukázka) | 1 | 1 | [Stáhnout SRT](https://tomatoucz.github.io/czech-anime-subtitles/downloads/Posledn%C3%AD%20tramvaj%20-%20S01E01.cs.srt) |
+Soubory mají název podle anime, série a dílu. Například `Poslední tramvaj - S01E01.cs.srt` znamená 1. sérii a 1. díl.
 
-Soubory mají název podle anime a dílu. Například `Poslední tramvaj - S01E01.cs.srt` znamená 1. sérii a 1. díl.
+Procento se počítá ze všech dílů, které mám k překladu. Klikni na název anime a vyber si díl.
+
+<details>
+<summary><strong>Poslední tramvaj</strong> (ukázka) · 100 % (1 z 1 dílu)</summary>
+
+| Série | Díl | České titulky |
+| :---: | :---: | --- |
+| 1 | 1 | [Stáhnout SRT](https://tomatoucz.github.io/czech-anime-subtitles/downloads/Posledn%C3%AD%20tramvaj%20-%20S01E01.cs.srt) |
+
+</details>
 
 [Otevřít webový katalog](https://tomatoucz.github.io/czech-anime-subtitles/)
