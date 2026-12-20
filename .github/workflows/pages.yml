@@ -36,7 +36,7 @@ jobs:
           expected = {
               "index.html", "style.css", "filter.js", "robots.txt",
               "anime/nocni-tramvaj/index.html",
-              "downloads/posledni-tramvaj.S01E01.cs.srt",
+              "downloads/Poslední tramvaj - S01E01.cs.srt",
           }
           actual = {file.relative_to(root).as_posix() for file in root.rglob("*") if file.is_file()}
           if actual != expected:
