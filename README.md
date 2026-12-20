@@ -19,13 +19,25 @@ Soubory mají název podle anime, série a dílu. Například `Poslední tramvaj
 
 Procento se počítá ze všech dílů, které mám k překladu. Klikni na název anime a vyber si díl.
 
+<table>
+<thead><tr><th>Název anime</th><th>Přeloženo</th></tr></thead>
+<tbody>
+<tr>
+<td>
 <details>
-<summary><strong>Poslední tramvaj</strong> (ukázka) · 100 % (1 z 1 dílu)</summary>
-
-| Série | Díl | České titulky |
-| :---: | :---: | --- |
-| 1 | 1 | [Stáhnout SRT](https://tomatoucz.github.io/czech-anime-subtitles/downloads/Posledn%C3%AD%20tramvaj%20-%20S01E01.cs.srt) |
-
+<summary><strong>Poslední tramvaj</strong> (ukázka)</summary>
+<table>
+<thead><tr><th>Série</th><th>Díl</th><th>České titulky</th></tr></thead>
+<tbody><tr>
+<td>1</td><td>1</td>
+<td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/Posledn%C3%AD%20tramvaj%20-%20S01E01.cs.srt">Stáhnout SRT</a></td>
+</tr></tbody>
+</table>
 </details>
+</td>
+<td>100 % (1 z 1 dílu)</td>
+</tr>
+</tbody>
+</table>
 
-[Otevřít webový katalog](https://tomatoucz.github.io/czech-anime-subtitles/)
+[🔍 Hledat anime v katalogu](https://tomatoucz.github.io/czech-anime-subtitles/#search)
