@@ -34,9 +34,13 @@ input, select { font: inherit; color: var(--ink); padding: .65rem .8rem; border:
 .catalog-table thead th { background: #efe8f8; font-size: .9rem; color: #47345d; }
 .catalog-table tbody tr:last-child > * { border-bottom: 0; }
 .catalog-table tbody tr:focus-within, .catalog-table tbody tr:hover { background: #faf6ff; }
-.catalog-table th:first-child { width: 68%; }
+.catalog-table th:first-child { width: 48%; }
 .catalog-table .meta { display: block; margin-top: .13rem; font-weight: normal; }
-.title-link { display: inline-flex; align-items: baseline; gap: .4rem; font-size: 1.12rem; font-weight: 750; }
+.anime-title { font-size: 1.08rem; font-weight: 750; overflow-wrap: anywhere; }
+.download-link { font-weight: 700; }
+.episodes-table { margin-top: 1rem; }
+.episodes-table th:first-child { width: auto; }
+.episodes-table .button { margin: 0; }
 a { color: var(--accent); text-underline-offset: .18em; }
 .card { border: 1px solid var(--line); border-radius: .9rem; background: var(--white); padding: 1.4rem; }
 .meta { color: var(--muted); font-size: .88rem; }
@@ -51,6 +55,8 @@ footer { margin-top: 2.6rem; border-top: 1px solid var(--line); padding-block: 1
   .shell { width: calc(100% - 2rem); }
   .hero { border-radius: .95rem; margin-block: 1rem 1.5rem; }
   .hero::before, .hero::after { display: none; }
-  .catalog-table th, .catalog-table td { padding: .75rem; }
+  .catalog-table th, .catalog-table td { padding: .55rem; font-size: .88rem; }
+  .anime-title { font-size: .98rem; }
+  .catalog-table th:first-child { width: 40%; }
   .filters select { min-width: 0; }
 }
