@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import html
+from itertools import groupby
 import json
 from pathlib import Path
 import re
@@ -118,13 +119,25 @@ def write_detail(output: Path, record: dict) -> None:
         link = "Čeká na vydání"
         note = "Překlad s pomocí AI · časování vzorkově ověřeno"
     rows = f"<tr><td>{season}</td><td>{display_episode}</td><td>{link}</td></tr>"
+    table = f'<table class="catalog-table episodes-table"><tbody>{rows}</tbody></table>'
     if record["status"] == "published":
-        rows = "".join(
-            f'<tr><td>{entry["season"]}</td><td>{entry["episode"]}</td><td>'
-            f'<a class="button" href="../../downloads/{quote(path.name)}" download>Stáhnout {path.suffix[1:].upper()}</a>'
-            f'<span class="meta">{html.escape(entry["release"])}</span></td></tr>'
-            for entry, path in sorted(published_files(record), key=lambda item: (item[0]["season"], item[0]["episode"]))
-        )
+        entries = sorted(published_files(record), key=lambda item: (item[0]["season"], item[0]["episode"]))
+        sections = []
+        for season, episodes in groupby(entries, key=lambda item: item[0]["season"]):
+            rows = "".join(
+                f'<tr><td>{entry["episode"]}</td><td>'
+                f'<a class="button" href="../../downloads/{quote(path.name)}" download>Stáhnout {path.suffix[1:].upper()}</a>'
+                f'<span class="meta">{html.escape(entry["release"])}</span></td></tr>'
+                for entry, path in episodes
+            )
+            sections.append(f"""<details>
+  <summary>Série {season}</summary>
+  <table class="catalog-table episodes-table">
+    <thead><tr><th scope="col">Díl anime</th><th scope="col">České titulky</th></tr></thead>
+    <tbody>{rows}</tbody>
+  </table>
+</details>""")
+        table = "\n".join(sections)
     release_text = f"<p>Kompatibilní vydání: {release}</p>" if release else ""
     body = f"""<div class="detail">
   <nav aria-label="Drobečková navigace"><a href="../../index.html">Katalog</a> / {title}</nav>
@@ -136,10 +149,7 @@ def write_detail(output: Path, record: dict) -> None:
     <h2>Díly</h2>
     {release_text}
     <p class="meta">{note}</p>
-    <table class="catalog-table episodes-table">
-      <thead><tr><th scope="col">Série anime</th><th scope="col">Díl anime</th><th scope="col">České titulky</th></tr></thead>
-      <tbody>{rows}</tbody>
-    </table>
+    {table}
   </section>
 </div>"""
     folder = output / "anime" / slug
