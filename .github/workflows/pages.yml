@@ -1,4 +1,4 @@
-name: Publish sample catalog to GitHub Pages
+name: Publish subtitle catalog to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      - name: Check and build the sample catalog
+      - name: Check and build the subtitle catalog
         run: |
           python3 -m unittest discover -s tests
           python3 scripts/build.py --output _site
@@ -35,8 +35,10 @@ jobs:
           root = Path("_site")
           expected = {
               "index.html", "style.css", "filter.js", "robots.txt",
-              "anime/nocni-tramvaj/index.html",
-              "downloads/Poslední tramvaj - S01E01.cs.srt",
+              "anime/hyakkano/index.html",
+              "downloads/The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You - S03E10.cs.srt",
+              "downloads/The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You - S03E11.cs.srt",
+              "downloads/The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You - S03E12.cs.srt",
           }
           actual = {file.relative_to(root).as_posix() for file in root.rglob("*") if file.is_file()}
           if actual != expected:
