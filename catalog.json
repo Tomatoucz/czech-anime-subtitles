@@ -8,8 +8,80 @@
     ],
     "year": 2023,
     "status": "published",
-    "description": "České titulky pro 10.–12. díl třetí série. Přeloženo z anglických titulků s pomocí AI. Časování ověřeno na vzorcích dodaných videí.",
+    "description": "České titulky k první sérii: Skupina Širase, překlad Dejf_vole. Třetí série: překlad z angličtiny s pomocí AI.",
     "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e1-czsk-1696845117.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e2-czsk-1697456087.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e3-czsk-1698017152.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e4-czsk-1698665652.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 5,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e5-czsk-1699272292.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 6,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e6-czsk-1700396809.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 7,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e7-czsk-1700518073.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 8,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e8-czsk-1701089913.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 9,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e9-czsk-1701689260.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 10,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e10-czsk-1702556701.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 11,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e11-czsk-1702901314.vtt"
+      },
+      {
+        "season": 1,
+        "episode": 12,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e12-czsk-1703639617.vtt"
+      },
       {
         "season": 3,
         "episode": 10,
