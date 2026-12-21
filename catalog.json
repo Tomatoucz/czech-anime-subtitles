@@ -1,17 +1,30 @@
 [
   {
-    "id": "nocni-tramvaj",
-    "title": "Poslední tramvaj",
+    "id": "hyakkano",
+    "title": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You",
     "aliases": [
-      "The Last Tram",
-      "最終電車"
+      "Hyakkano",
+      "君のことが大大大大大好きな100人の彼女"
     ],
-    "year": 2026,
-    "status": "demo",
-    "episode": "S01E01",
-    "description": "Vlastní fiktivní ukázka tří replik pro ověření katalogu, detailu a stažení.",
-    "release": "Syntetický vzorek",
-    "version": "0.1.0",
-    "sample": "Poslední tramvaj - S01E01.cs.srt"
+    "year": 2023,
+    "status": "published",
+    "description": "České titulky pro 10.–12. díl třetí série. Přeloženo z anglických titulků s pomocí AI. Časování ověřeno na vzorcích dodaných videí.",
+    "episodes": [
+      {
+        "season": 3,
+        "episode": 10,
+        "release": "SubsPlease 1080p · 1182C772"
+      },
+      {
+        "season": 3,
+        "episode": 11,
+        "release": "SubsPlease 1080p · AC4D0DD1"
+      },
+      {
+        "season": 3,
+        "episode": 12,
+        "release": "SubsPlease 1080p · 7D2A93BD"
+      }
+    ]
   }
 ]

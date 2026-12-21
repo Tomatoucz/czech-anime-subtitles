@@ -22,29 +22,13 @@ Nejdřív si stáhni titulky k dílu, který chceš sledovat, a otevři video ve
 
 ## Titulky ke stažení
 
-Soubory mají název podle anime, série a dílu. Například `Poslední tramvaj - S01E01.cs.srt` znamená 1. sérii a 1. díl.
+Soubory mají název podle anime, série a dílu. Například `Název anime - S03E10.cs.srt` znamená 3. sérii a 10. díl.
 
 Procento se počítá ze všech dílů, které mám k překladu. V řádku vybraného anime otevři **Stáhnout titulky** a vyber díl.
 
 <table>
 <thead><tr><th>Název anime</th><th>Přeloženo</th><th>Stáhnout titulky</th></tr></thead>
 <tbody>
-<tr>
-<td><strong>Poslední tramvaj</strong> (ukázka)</td>
-<td>100 % (1 z 1 dílu)</td>
-<td>
-<details>
-<summary>Stáhnout titulky</summary>
-<table>
-<thead><tr><th>Série anime</th><th>Díl anime</th><th>České titulky</th></tr></thead>
-<tbody><tr>
-<td>1</td><td>1</td>
-<td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/Posledn%C3%AD%20tramvaj%20-%20S01E01.cs.srt">Stáhnout SRT</a></td>
-</tr></tbody>
-</table>
-</details>
-</td>
-</tr>
 <tr>
 <td><strong>The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You</strong><br>Hyakkano</td>
 <td>100 % (3 ze 3 dodaných dílů)</td>
