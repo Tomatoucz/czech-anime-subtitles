@@ -31,7 +31,7 @@ Procento se počítá ze všech dílů, které mám k překladu. V řádku vybra
 <tbody>
 <tr>
 <td><strong>The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You</strong><br>Hyakkano</td>
-<td>15 dostupných dílů</td>
+<td>27 dostupných dílů</td>
 <td>
 <details>
 <summary>Stáhnout titulky</summary>
@@ -52,6 +52,26 @@ Procento se počítá ze všech dílů, které mám k překladu. V řádku vybra
 <tr><td>10</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e10-czsk-1702556701.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase · překlad Dejf_vole</td></tr>
 <tr><td>11</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e11-czsk-1702901314.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase · překlad Dejf_vole</td></tr>
 <tr><td>12</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s1-e12-czsk-1703639617.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase · překlad Dejf_vole</td></tr>
+</tbody>
+</table>
+</details>
+<details>
+<summary>Série 2</summary>
+<table>
+<thead><tr><th>Díl anime</th><th>České titulky</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e1-czsk-1737043452.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>2</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e2-czsk-1737386332.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>3</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e3-czsk-1738093758.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>4</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e4-czsk-1738532997.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>5</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e5-czsk-1739169476.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>6</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e6-czsk-1739831608.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>7</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e7-czsk-1740353025.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>8</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e8-czsk-1741135275.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>9</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e9-czsk-1741573268.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>10</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e10-czsk-1742334812.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>11</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e11-czsk-1742916787.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
+<tr><td>12</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e12-czsk-1743422210.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase</td></tr>
 </tbody>
 </table>
 </details>
