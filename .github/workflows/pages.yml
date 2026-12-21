@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - .github/workflows/pages.yml
 
 permissions: {}
 
@@ -32,6 +30,7 @@ jobs:
           python3 scripts/build.py --output _site
           python3 - <<'PY'
           from pathlib import Path
+          import json
           root = Path("_site")
           expected = {
               "index.html", "style.css", "filter.js", "robots.txt",
@@ -40,6 +39,11 @@ jobs:
               "downloads/The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You - S03E11.cs.srt",
               "downloads/The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You - S03E12.cs.srt",
           }
+          records = json.loads(Path('catalog.json').read_text(encoding='utf-8-sig'))
+          for record in records:
+              for entry in record.get('episodes', []):
+                  if 'file' in entry:
+                      expected.add('downloads/' + Path(entry['file']).name)
           actual = {file.relative_to(root).as_posix() for file in root.rglob("*") if file.is_file()}
           if actual != expected:
               raise SystemExit(f"Unexpected Pages file inventory: {actual ^ expected}")
