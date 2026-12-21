@@ -41,7 +41,7 @@ def published_files(record: dict):
             raise ValueError(f"Neplatná nebo duplicitní epizoda: {record['id']}")
         seen.add((season, episode))
         name = f"{title} - S{season:02d}E{episode:02d}.cs.srt"
-        yield entry, ROOT / "subtitles" / record["id"] / f"season-{season:02d}" / name
+        yield entry, (ROOT / entry["file"] if "file" in entry else ROOT / "subtitles" / record["id"] / f"season-{season:02d}" / name)
 
 
 def validate_catalog(records: list[dict], samples: Path) -> None:
@@ -60,7 +60,11 @@ def validate_catalog(records: list[dict], samples: Path) -> None:
             if not record["episodes"]:
                 raise ValueError("Vydaná položka nemá díly")
             for _, path in published_files(record):
-                validate_srt(path)
+                if path.suffix == ".vtt":
+                    if not path.read_text(encoding="utf-8-sig").startswith("WEBVTT"):
+                        raise ValueError(f"Neplatný VTT soubor: {path.name}")
+                else:
+                    validate_srt(path)
         if state == "demo":
             name = record["sample"]
             title = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "-", record["title"]).strip(" .")
@@ -117,7 +121,7 @@ def write_detail(output: Path, record: dict) -> None:
     if record["status"] == "published":
         rows = "".join(
             f'<tr><td>{entry["season"]}</td><td>{entry["episode"]}</td><td>'
-            f'<a class="button" href="../../downloads/{quote(path.name)}" download>Stáhnout SRT</a>'
+            f'<a class="button" href="../../downloads/{quote(path.name)}" download>Stáhnout {path.suffix[1:].upper()}</a>'
             f'<span class="meta">{html.escape(entry["release"])}</span></td></tr>'
             for entry, path in sorted(published_files(record), key=lambda item: (item[0]["season"], item[0]["episode"]))
         )
@@ -160,7 +164,7 @@ def write_index(output: Path, records: list[dict]) -> None:
         progress = "100 % (1 z 1 dílu)" if state == "demo" else "Čeká na korekturu"
         if state == "published":
             count = len(record["episodes"])
-            progress = f"100 % ({count} z {count} dodaných dílů)"
+            progress = f"{count} dostupných dílů"
         label = "Zkušební titul" if state == "demo" else str(year)
         rows.append(f"""<tr data-search="{searchable}" data-title="{title}" data-year="{year}" data-status="{state}">
   <th scope="row"><span class="anime-title">{title}</span><span class="meta">{label}</span></th>
