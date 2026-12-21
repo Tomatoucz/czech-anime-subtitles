@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 TIME = re.compile(r"(\d{2}):([0-5]\d):([0-5]\d),(\d{3})")
-CZECH_STATUS = {"demo": "Zkušební soubor", "draft": "Čeká na korekturu"}
+CZECH_STATUS = {"demo": "Zkušební soubor", "published": "Vydáno", "draft": "Čeká na korekturu"}
 
 
 def to_ms(stamp: str) -> int:
@@ -32,6 +32,18 @@ def validate_srt(path: Path) -> None:
         last_start = start
 
 
+def published_files(record: dict):
+    title = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "-", record["title"]).strip(" .")
+    seen = set()
+    for entry in record["episodes"]:
+        season, episode = entry["season"], entry["episode"]
+        if not title or type(season) is not int or type(episode) is not int or season < 1 or episode < 1 or (season, episode) in seen:
+            raise ValueError(f"Neplatná nebo duplicitní epizoda: {record['id']}")
+        seen.add((season, episode))
+        name = f"{title} - S{season:02d}E{episode:02d}.cs.srt"
+        yield entry, ROOT / "subtitles" / record["id"] / f"season-{season:02d}" / name
+
+
 def validate_catalog(records: list[dict], samples: Path) -> None:
     seen = set()
     for record in records:
@@ -42,8 +54,13 @@ def validate_catalog(records: list[dict], samples: Path) -> None:
         state = record["status"]
         if state not in CZECH_STATUS:
             raise ValueError(f"Neplatný stav náhledu: {state}")
-        if state == "draft" and "sample" in record:
+        if state == "draft" and ("sample" in record or "episodes" in record):
             raise ValueError("Pracovní položka nesmí mít soubor ke stažení")
+        if state == "published":
+            if not record["episodes"]:
+                raise ValueError("Vydaná položka nemá díly")
+            for _, path in published_files(record):
+                validate_srt(path)
         if state == "demo":
             name = record["sample"]
             title = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "-", record["title"]).strip(" .")
@@ -79,13 +96,14 @@ def page(title: str, description: str, prefix: str, body: str) -> str:
 
 
 def write_detail(output: Path, record: dict) -> None:
-    title, description, release, episode, slug = (
-        html.escape(record[key]) for key in ("title", "description", "release", "episode", "id")
+    title, description, slug = (
+        html.escape(record[key]) for key in ("title", "description", "id")
     )
     aliases = html.escape(" · ".join(record["aliases"]))
     status = CZECH_STATUS[record["status"]]
     season = "—"
-    display_episode = episode
+    display_episode = html.escape(record.get("episode", ""))
+    release = html.escape(record.get("release", ""))
     if record["status"] == "demo":
         season_number, episode_number = re.fullmatch(r"S(\d{2,})E(\d{2,})", record["episode"]).groups()
         season, display_episode = int(season_number), int(episode_number)
@@ -95,6 +113,15 @@ def write_detail(output: Path, record: dict) -> None:
     else:
         link = "Čeká na vydání"
         note = "Překlad s pomocí AI · časování vzorkově ověřeno"
+    rows = f"<tr><td>{season}</td><td>{display_episode}</td><td>{link}</td></tr>"
+    if record["status"] == "published":
+        rows = "".join(
+            f'<tr><td>{entry["season"]}</td><td>{entry["episode"]}</td><td>'
+            f'<a class="button" href="../../downloads/{quote(path.name)}" download>Stáhnout SRT</a>'
+            f'<span class="meta">{html.escape(entry["release"])}</span></td></tr>'
+            for entry, path in sorted(published_files(record), key=lambda item: (item[0]["season"], item[0]["episode"]))
+        )
+    release_text = f"<p>Kompatibilní vydání: {release}</p>" if release else ""
     body = f"""<div class="detail">
   <nav aria-label="Drobečková navigace"><a href="../../index.html">Katalog</a> / {title}</nav>
   <h1>{title}</h1>
@@ -103,11 +130,11 @@ def write_detail(output: Path, record: dict) -> None:
   <section class="card">
     <p class="meta">{status}</p>
     <h2>Díly</h2>
-    <p>Kompatibilní vydání: {release}</p>
+    {release_text}
     <p class="meta">{note}</p>
     <table class="catalog-table episodes-table">
       <thead><tr><th scope="col">Série anime</th><th scope="col">Díl anime</th><th scope="col">České titulky</th></tr></thead>
-      <tbody><tr><td>{season}</td><td>{display_episode}</td><td>{link}</td></tr></tbody>
+      <tbody>{rows}</tbody>
     </table>
   </section>
 </div>"""
@@ -124,10 +151,16 @@ def write_index(output: Path, records: list[dict]) -> None:
     for record in sorted(records, key=lambda row: row["title"].casefold()):
         route = f'anime/{record["id"]}/index.html'
         title = html.escape(record["title"])
-        searchable = html.escape(" ".join([record["title"], record["episode"], *record["aliases"]]))
+        episode_codes = [
+            f'S{entry["season"]:02d}E{entry["episode"]:02d}' for entry in record.get("episodes", [])
+        ]
+        searchable = html.escape(" ".join([record["title"], record.get("episode", ""), *episode_codes, *record["aliases"]]))
         state = record["status"]
         year = int(record["year"])
         progress = "100 % (1 z 1 dílu)" if state == "demo" else "Čeká na korekturu"
+        if state == "published":
+            count = len(record["episodes"])
+            progress = f"100 % ({count} z {count} dodaných dílů)"
         label = "Zkušební titul" if state == "demo" else str(year)
         rows.append(f"""<tr data-search="{searchable}" data-title="{title}" data-year="{year}" data-status="{state}">
   <th scope="row"><span class="anime-title">{title}</span><span class="meta">{label}</span></th>
@@ -175,6 +208,12 @@ def build(records: list[dict], output: Path, samples: Path = ROOT / "samples") -
     downloads.mkdir()
     for record in records:
         write_detail(output, record)
+        if record["status"] == "published":
+            for _, path in published_files(record):
+                destination = downloads / path.name
+                if destination.exists():
+                    raise ValueError(f"Duplicitní název ke stažení: {path.name}")
+                shutil.copyfile(path, destination)
         if record["status"] == "demo":
             name = record["sample"]
             shutil.copyfile(samples / name, downloads / name)
