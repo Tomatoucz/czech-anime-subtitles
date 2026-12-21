@@ -31,7 +31,7 @@ Procento se počítá ze všech dílů, které mám k překladu. V řádku vybra
 <tbody>
 <tr>
 <td><strong>The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You</strong><br>Hyakkano</td>
-<td>27 dostupných dílů</td>
+<td>36 dostupných dílů</td>
 <td>
 <details>
 <summary>Stáhnout titulky</summary>
@@ -80,6 +80,15 @@ Procento se počítá ze všech dílů, které mám k překladu. V řádku vybra
 <table>
 <thead><tr><th>Díl anime</th><th>České titulky</th></tr></thead>
 <tbody>
+<tr><td>1</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e1-czsk-1783276144.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase · překlad Dejf_vole</td></tr>
+<tr><td>2</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e2-czsk-1783958148.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase · překlad Dejf_vole</td></tr>
+<tr><td>3</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e3-czsk-1784550109.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase · překlad Dejf_vole</td></tr>
+<tr><td>4</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e4-czsk-1785276338.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase · překlad Dejf_vole</td></tr>
+<tr><td>5</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e5-czsk-1785691846.vtt">Stáhnout VTT</a><br>Svět seriálů · Skupina Širase · překlad Dejf_vole</td></tr>
+<tr><td>6</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e6-czsk-1797554213.vtt">Stáhnout VTT</a><br>Svět seriálů · autor v titulcích neuveden</td></tr>
+<tr><td>7</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e7-czsk-1797688968.vtt">Stáhnout VTT</a><br>Svět seriálů · autor v titulcích neuveden</td></tr>
+<tr><td>8</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e8-czsk-1797716030.vtt">Stáhnout VTT</a><br>Svět seriálů · autor v titulcích neuveden</td></tr>
+<tr><td>9</td><td><a href="https://tomatoucz.github.io/czech-anime-subtitles/downloads/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e9-czsk-1797795161.vtt">Stáhnout VTT</a><br>Svět seriálů · autor v titulcích neuveden</td></tr>
 <tr><td>10</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/hyakkano/season-03/The%20100%20Girlfriends%20Who%20Really%2C%20Really%2C%20Really%2C%20Really%2C%20REALLY%20Love%20You%20-%20S03E10.cs.srt">Stáhnout SRT</a><br>SubsPlease 1080p · 1182C772 · <a href="https://thesubtitledb.org/subtitle/14027051-the-100-girlfriends-who-really-really-really-really-really-l-s03e10-en">anglický zdroj</a></td></tr>
 <tr><td>11</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/hyakkano/season-03/The%20100%20Girlfriends%20Who%20Really%2C%20Really%2C%20Really%2C%20Really%2C%20REALLY%20Love%20You%20-%20S03E11.cs.srt">Stáhnout SRT</a><br>SubsPlease 1080p · AC4D0DD1 · <a href="https://thesubtitledb.org/subtitle/14039415-the-100-girlfriends-who-really-really-really-really-really-l-s03e11-en">anglický zdroj</a></td></tr>
 <tr><td>12</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/hyakkano/season-03/The%20100%20Girlfriends%20Who%20Really%2C%20Really%2C%20Really%2C%20Really%2C%20REALLY%20Love%20You%20-%20S03E12.cs.srt">Stáhnout SRT</a><br>SubsPlease 1080p · 7D2A93BD · <a href="https://thesubtitledb.org/subtitle/14055858-the-100-girlfriends-who-really-really-really-really-really-l-s03e12-en">anglický zdroj</a></td></tr>

@@ -8,7 +8,7 @@
     ],
     "year": 2023,
     "status": "published",
-    "description": "České titulky k první a druhé sérii: Skupina Širase. Třetí série: překlad z angličtiny s pomocí AI.",
+    "description": "České titulky ke všem třem sériím v katalogu. Zdroje a údaje o překladatelích jsou uvedené u jednotlivých dílů.",
     "episodes": [
       {
         "season": 1,
@@ -153,6 +153,60 @@
         "episode": 12,
         "release": "Svět seriálů · Skupina Širase",
         "file": "subtitles/hyakkano/season-02/the-100-girlfriends-who-really-really-really-really-really-love-you-s2-e12-czsk-1743422210.vtt"
+      },
+      {
+        "season": 3,
+        "episode": 1,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "subtitles/hyakkano/season-03/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e1-czsk-1783276144.vtt"
+      },
+      {
+        "season": 3,
+        "episode": 2,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "subtitles/hyakkano/season-03/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e2-czsk-1783958148.vtt"
+      },
+      {
+        "season": 3,
+        "episode": 3,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "subtitles/hyakkano/season-03/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e3-czsk-1784550109.vtt"
+      },
+      {
+        "season": 3,
+        "episode": 4,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "subtitles/hyakkano/season-03/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e4-czsk-1785276338.vtt"
+      },
+      {
+        "season": 3,
+        "episode": 5,
+        "release": "Svět seriálů · Skupina Širase · překlad Dejf_vole",
+        "file": "subtitles/hyakkano/season-03/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e5-czsk-1785691846.vtt"
+      },
+      {
+        "season": 3,
+        "episode": 6,
+        "release": "Svět seriálů · autor v titulcích neuveden",
+        "file": "subtitles/hyakkano/season-03/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e6-czsk-1797554213.vtt"
+      },
+      {
+        "season": 3,
+        "episode": 7,
+        "release": "Svět seriálů · autor v titulcích neuveden",
+        "file": "subtitles/hyakkano/season-03/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e7-czsk-1797688968.vtt"
+      },
+      {
+        "season": 3,
+        "episode": 8,
+        "release": "Svět seriálů · autor v titulcích neuveden",
+        "file": "subtitles/hyakkano/season-03/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e8-czsk-1797716030.vtt"
+      },
+      {
+        "season": 3,
+        "episode": 9,
+        "release": "Svět seriálů · autor v titulcích neuveden",
+        "file": "subtitles/hyakkano/season-03/the-100-girlfriends-who-really-really-really-really-really-love-you-s3-e9-czsk-1797795161.vtt"
       },
       {
         "season": 3,
