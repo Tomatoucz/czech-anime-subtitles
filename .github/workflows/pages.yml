@@ -34,15 +34,18 @@ jobs:
           root = Path("_site")
           expected = {
               "index.html", "style.css", "filter.js", "robots.txt",
-              "anime/hyakkano/index.html",
-              "downloads/The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You - S03E10.cs.srt",
-              "downloads/The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You - S03E11.cs.srt",
-              "downloads/The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You - S03E12.cs.srt",
           }
           records = json.loads(Path('catalog.json').read_text(encoding='utf-8-sig'))
           for record in records:
-              for entry in record.get('episodes', []):
-                  if 'file' in entry:
+              if record['status'] != 'published':
+                  continue
+              expected.add(f"anime/{record['id']}/index.html")
+              for entry in record['episodes']:
+                  if 'file' not in entry:
+                      import re
+                      title = re.sub(r'[<>:"/\\|?*\x00-\x1f]', '-', record['title']).strip(' .')
+                      expected.add(f"downloads/{title} - S{entry['season']:02d}E{entry['episode']:02d}.cs.srt")
+                  else:
                       expected.add('downloads/' + Path(entry['file']).name)
           actual = {file.relative_to(root).as_posix() for file in root.rglob("*") if file.is_file()}
           if actual != expected:
