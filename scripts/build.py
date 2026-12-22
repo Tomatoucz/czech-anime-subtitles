@@ -38,7 +38,7 @@ def published_files(record: dict):
     seen = set()
     for entry in record["episodes"]:
         season, episode = entry["season"], entry["episode"]
-        if not title or type(season) is not int or type(episode) is not int or season < 1 or episode < 1 or (season, episode) in seen:
+        if not title or type(season) is not int or type(episode) is not int or season < 0 or episode < 1 or (season, episode) in seen:
             raise ValueError(f"Neplatná nebo duplicitní epizoda: {record['id']}")
         seen.add((season, episode))
         name = f"{title} - S{season:02d}E{episode:02d}.cs.srt"
@@ -125,13 +125,13 @@ def write_detail(output: Path, record: dict) -> None:
         sections = []
         for season, episodes in groupby(entries, key=lambda item: item[0]["season"]):
             rows = "".join(
-                f'<tr><td>{entry["episode"]}</td><td>'
+                f'<tr><td>{html.escape(str(entry.get("label",entry["episode"])))}</td><td>'
                 f'<a class="button" href="../../downloads/{quote(path.name)}" download>Stáhnout {path.suffix[1:].upper()}</a>'
                 f'<span class="meta">{html.escape(entry["release"])}</span></td></tr>'
                 for entry, path in episodes
             )
             sections.append(f"""<details>
-  <summary>Série {season}</summary>
+  <summary>{"Série "+str(season) if season else "Speciály (S00)"}</summary>
   <table class="catalog-table episodes-table">
     <thead><tr><th scope="col">Díl anime</th><th scope="col">České titulky</th></tr></thead>
     <tbody>{rows}</tbody>
