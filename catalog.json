@@ -1,5 +1,111 @@
 [
   {
+    "id": "chunibyo",
+    "title": "Love, Chunibyo & Other Delusions!",
+    "aliases": [
+      "Chuunibyou demo Koi ga Shitai!",
+      "Lite",
+      "Ren",
+      "Speciály"
+    ],
+    "year": 2012,
+    "status": "published",
+    "description": "Speciály z let 2012 a 2014 podle číslování souborů. Díly 1–6 nemají samostatnou znělku ani scénu po titulcích. S00E11–E16 je kompilace příběhů S00E15–20 s vlastním časováním. České dialogy přeložila AI bez lidské korektury. Texty písní nejsou součástí překladu.",
+    "episodes": [
+      {
+        "season": 0,
+        "episode": 1,
+        "release": "rori · SumiSora",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E01.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 2,
+        "release": "URW · SumiSora",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E02.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 3,
+        "release": "Japonský zvuk · vložené titulky",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E03.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 4,
+        "release": "Japonský zvuk · vložené titulky",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E04.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 5,
+        "release": "Japonský zvuk · vložené titulky",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E05.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 6,
+        "release": "Japonský zvuk · vložené titulky",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E06.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 11,
+        "release": "UTW · kompilace Lite (uba)",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E11-E16.cs.srt",
+        "label": "11–16 (kompilace)"
+      },
+      {
+        "season": 0,
+        "episode": 14,
+        "release": "Japonský zvuk · vložené titulky",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E14.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 15,
+        "release": "UTW · CASO / SumiSora",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E15.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 16,
+        "release": "UTW · CASO / SumiSora",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E16.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 17,
+        "release": "UTW · CASO / SumiSora",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E17.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 18,
+        "release": "UTW · CASO / SumiSora",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E18.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 19,
+        "release": "UTW · CASO / SumiSora",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E19.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 20,
+        "release": "UTW · CASO / SumiSora",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E20.cs.srt"
+      },
+      {
+        "season": 0,
+        "episode": 29,
+        "release": "Japonský zvuk · vložené titulky",
+        "file": "subtitles/chunibyo/season-00/Love, Chunibyo & Other Delusions! - S00E29.cs.srt"
+      }
+    ]
+  },
+  {
     "id": "hyakkano",
     "title": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You",
     "aliases": [

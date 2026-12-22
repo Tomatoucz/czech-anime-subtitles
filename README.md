@@ -30,6 +30,39 @@ Procento se počítá ze všech dílů, které mám k překladu. V řádku vybra
 <thead><tr><th>Název anime</th><th>Přeloženo</th><th>Stáhnout titulky</th></tr></thead>
 <tbody>
 <tr>
+<td><strong>Love, Chunibyo &amp; Other Delusions!</strong><br>Speciály</td>
+<td>15 souborů</td>
+<td>
+<details>
+<summary>Stáhnout titulky</summary>
+<details>
+<summary>Speciály (S00)</summary>
+<table>
+<thead><tr><th>Díl anime</th><th>České titulky</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E01.cs.srt">Stáhnout SRT</a><br>rori · SumiSora</td></tr>
+<tr><td>2</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E02.cs.srt">Stáhnout SRT</a><br>URW · SumiSora</td></tr>
+<tr><td>3</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E03.cs.srt">Stáhnout SRT</a><br>Japonský zvuk · vložené titulky</td></tr>
+<tr><td>4</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E04.cs.srt">Stáhnout SRT</a><br>Japonský zvuk · vložené titulky</td></tr>
+<tr><td>5</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E05.cs.srt">Stáhnout SRT</a><br>Japonský zvuk · vložené titulky</td></tr>
+<tr><td>6</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E06.cs.srt">Stáhnout SRT</a><br>Japonský zvuk · vložené titulky</td></tr>
+<tr><td>11–16 (kompilace)</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E11-E16.cs.srt">Stáhnout SRT</a><br>UTW · kompilace Lite (uba)</td></tr>
+<tr><td>14</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E14.cs.srt">Stáhnout SRT</a><br>Japonský zvuk · vložené titulky</td></tr>
+<tr><td>15</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E15.cs.srt">Stáhnout SRT</a><br>UTW · CASO / SumiSora</td></tr>
+<tr><td>16</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E16.cs.srt">Stáhnout SRT</a><br>UTW · CASO / SumiSora</td></tr>
+<tr><td>17</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E17.cs.srt">Stáhnout SRT</a><br>UTW · CASO / SumiSora</td></tr>
+<tr><td>18</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E18.cs.srt">Stáhnout SRT</a><br>UTW · CASO / SumiSora</td></tr>
+<tr><td>19</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E19.cs.srt">Stáhnout SRT</a><br>UTW · CASO / SumiSora</td></tr>
+<tr><td>20</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E20.cs.srt">Stáhnout SRT</a><br>UTW · CASO / SumiSora</td></tr>
+<tr><td>29</td><td><a href="https://raw.githubusercontent.com/Tomatoucz/czech-anime-subtitles/main/subtitles/chunibyo/season-00/Love%2C%20Chunibyo%20%26%20Other%20Delusions%21%20-%20S00E29.cs.srt">Stáhnout SRT</a><br>Japonský zvuk · vložené titulky</td></tr>
+</tbody>
+</table>
+Speciály z let 2012 a 2014 podle číslování souborů. Díly 1–6 nemají samostatnou znělku ani scénu po titulcích. S00E11–E16 je kompilace příběhů S00E15–20 s vlastním časováním. České dialogy přeložila AI bez lidské korektury. Texty písní nejsou součástí překladu.
+</details>
+</details>
+</td>
+</tr>
+<tr>
 <td><strong>The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You</strong><br>Hyakkano</td>
 <td>36 dostupných dílů</td>
 <td>
