@@ -46,8 +46,10 @@ class CatalogTests(unittest.TestCase):
             output = Path(temporary)
             build(records, output)
             files = sorted((output / "downloads").glob("*.srt"))
-            self.assertEqual([path.name[-14:] for path in files],
+            self.assertEqual([path.name[-14:] for path in files if "S03E" in path.name and "Girlfriends" in path.name],
                              [f" S03E{i}.cs.srt" for i in (10, 11, 12)])
+            expected = sum(len(r["episodes"]) for r in records if r["id"] == "chunibyo")
+            self.assertEqual(len([p for p in files if "Chunibyo" in p.name]), expected)
             page = (output / "anime/hyakkano/index.html").read_text(encoding="utf-8")
             self.assertEqual(page.count("Stáhnout SRT"), 3)
             self.assertFalse((output / "anime/nocni-tramvaj").exists())
